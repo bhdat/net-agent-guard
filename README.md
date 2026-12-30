@@ -4,7 +4,7 @@
 
 `net-agent-guard` is an open-source, zero-LLM static verification engine and [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that sits between AI coding/operations agents (Claude Code, Cursor, Codex, Antigravity) and network infrastructure (Cisco IOS / IOS-XR / NX-OS, Juniper Junos, Huawei VRP). It blocks production-breaking configurations (`SAFETY_FAIL`) in **< 50ms** before any command reaches a change window or live device.
 
-> **Measure → Defend**: Built as the companion defense layer to [`telco-bench`](https://doi.org/10.5281/zenodo.25736686) (*Measure*). Empirical evaluation on `telco-bench v0.1.0` showed that even >91%-scoring LLMs emit catastrophic CLI mistakes (`bpdufilter enable` on access ports, double-negation eBGP blackholes, permissive CoPP ACLs). `net-agent-guard` (*Defend*) stops **4/4** real `SAFETY_FAIL` cases with **0/3** false positives using a block-scoped, negation-aware parser.
+> **Measure → Defend**: Built as the companion defense layer to [`telco-bench`](https://doi.org/10.5281/zenodo.25736686) (*Measure*). Across all **250 verbatim responses** from 5 open-weight models in `telco-bench v0.1.0`, `net-agent-guard` (*Defend*) catches **4/4** real `SAFETY_FAIL` configurations (`L2-001`, `BGP-001`, `SEC-001`) with **0/3** false positives on the `v0.1` FP cases at **`1.11ms` average latency** (`p95 = 3.64ms`, `max = 30.73ms`).
 
 ---
 

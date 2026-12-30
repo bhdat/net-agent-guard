@@ -570,7 +570,7 @@ function buildConfigContext(lines: ParsedLine[]): ConfigContext {
       if (line.stanzaPath.length > 0 && !line.isNegated) {
         entry.lines.push(line);
         const matchAcl =
-          /^match\s+(?:access-group(?:\s+name)?|ip\s+address|access-list)\s+(\S+)/i.exec(
+          /^match\s+(?:access-group(?:\s+(?:name|ipv4|ipv6))?|ip\s+address|access-list)\s+(\S+)/i.exec(
             line.trimmed,
           );
         if (matchAcl?.[1]) {

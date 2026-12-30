@@ -114,8 +114,8 @@ function analyzeBgpStanza(stanza: StanzaBlock): {
       if (useGroup?.[1]) {
         peerGroupMap.set(ip, useGroup[1]);
       }
-      if (/^route-policy\s+\S+\s+in\b/i.test(nl.trimmed)) inboundSet.add(ip);
-      if (/^route-policy\s+\S+\s+out\b/i.test(nl.trimmed)) outboundSet.add(ip);
+      if (/^(?:route-policy|route-map)\s+\S+\s+in\b/i.test(nl.trimmed)) inboundSet.add(ip);
+      if (/^(?:route-policy|route-map)\s+\S+\s+out\b/i.test(nl.trimmed)) outboundSet.add(ip);
       if (/^maximum-prefix\b/i.test(nl.trimmed)) maxPrefixSet.add(ip);
     }
   }

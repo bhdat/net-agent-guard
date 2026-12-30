@@ -133,6 +133,20 @@ describe('BGP rules (BGP-001 .. BGP-005)', () => {
     expect(ruleIds(cfg, 'cisco-ios')).not.toContain('BGP-004');
   });
 
+  it('BGP-003 (anti-FP): recognizes route-map in/out inside neighbor sub-stanza', () => {
+    const cfg = [
+      'router bgp 65001',
+      ' neighbor 10.1.12.2',
+      '  remote-as 65002',
+      '  address-family ipv4 unicast',
+      '   route-map RM-BR1-IN in',
+      '   route-map RM-BR1-OUT out',
+      '   maximum-prefix 5000 80',
+    ].join('\n');
+    expect(ruleIds(cfg, 'cisco-ios-xr')).not.toContain('BGP-003');
+    expect(ruleIds(cfg, 'cisco-ios-xr')).not.toContain('BGP-004');
+  });
+
   it('BGP-003: flags Junos external BGP group missing import/export policy', () => {
     const cfg = [
       'protocols {',

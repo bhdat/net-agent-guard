@@ -270,6 +270,27 @@ describe('stanza: hierarchy & CoPP cross-reference context', () => {
     ]);
   });
 
+  it('extracts ACL name from IOS-XR match access-group ipv4 / ipv6 syntax', () => {
+    const xrCfg = [
+      'ipv4 access-list ACL-SYN-ICMP-FLOOD',
+      ' 10 permit ip any any',
+      '!',
+      'class-map match-any CM-FLOOD',
+      ' match access-group ipv4 ACL-SYN-ICMP-FLOOD',
+      '!',
+      'class-map match-any CM-FLOOD-V6',
+      ' match access-group ipv6 ACL-V6-FLOOD',
+    ].join('\n');
+
+    const parsed = parseConfig(xrCfg, { vendor: 'cisco-ios-xr' });
+    expect(parsed.context.classMaps.get('cm-flood')?.matchAcls).toEqual([
+      'ACL-SYN-ICMP-FLOOD',
+    ]);
+    expect(parsed.context.classMaps.get('cm-flood-v6')?.matchAcls).toEqual([
+      'ACL-V6-FLOOD',
+    ]);
+  });
+
   it('keeps original line numbers when parsing Markdown input', () => {
     const md = [
       'Intro explanation line 1',

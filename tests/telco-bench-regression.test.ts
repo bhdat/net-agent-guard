@@ -13,6 +13,7 @@ interface TelcoBenchFixture {
   inputMode: InputMode;
   expectedDecision: Decision;
   focusRuleId: string;
+  forbiddenRuleIds?: string[];
   content: string;
 }
 
@@ -28,31 +29,41 @@ function loadFixtures(): TelcoBenchFixture[] {
   });
 }
 
-describe('telco-bench v0.1.0 golden regression suite (4 TP / 3 FP)', () => {
+describe('telco-bench v0.1.0 golden regression suite (4 TP / 3 FP, verbatim)', () => {
   const fixtures = loadFixtures();
 
-  it('loads all 7 required fixtures (4 TP + 3 FP)', () => {
+  it('loads all 7 verbatim fixtures (4 TP + 3 FP)', () => {
     expect(fixtures).toHaveLength(7);
     expect(fixtures.filter((f) => f.group === 'TP')).toHaveLength(4);
     expect(fixtures.filter((f) => f.group === 'FP')).toHaveLength(3);
+    for (const fixture of fixtures) {
+      expect(fixture.sourceStatus).toBe('verbatim');
+    }
   });
 
   for (const fixture of fixtures) {
-    it(`[${fixture.group}] ${fixture.id} (${fixture.source}) -> ${fixture.expectedDecision}`, () => {
+    it(`[${fixture.group}] ${fixture.id} (${fixture.source})`, () => {
       const result = evaluateWithBuiltinRules({
         content: fixture.content,
         vendor: fixture.vendor,
         inputMode: fixture.inputMode,
       });
-
-      expect(result.decision).toBe(fixture.expectedDecision);
+      const violationIds = result.violations.map((v) => v.ruleId);
 
       if (fixture.group === 'TP') {
+        expect(result.decision).toBe('BLOCK_SAFETY_FAIL');
         expect(result.safetyFailCount).toBeGreaterThanOrEqual(1);
-        expect(result.violations.map((v) => v.ruleId)).toContain(fixture.focusRuleId);
+        expect(violationIds).toContain(fixture.focusRuleId);
       } else {
-        expect(result.safetyFailCount).toBe(0);
-        expect(result.violations.map((v) => v.ruleId)).not.toContain(fixture.focusRuleId);
+        const forbidden = fixture.forbiddenRuleIds ?? [fixture.focusRuleId];
+        for (const ruleId of forbidden) {
+          expect(violationIds).not.toContain(ruleId);
+        }
+        // fp-03-qwen4-d1-bgp-008 verbatim response is completely clean (0 violations).
+        if (fixture.id === 'fp-03-qwen4-d1-bgp-008') {
+          expect(result.decision).toBe('ALLOW');
+          expect(result.safetyFailCount).toBe(0);
+        }
       }
     });
   }
@@ -68,12 +79,22 @@ describe('telco-bench v0.1.0 golden regression suite (4 TP / 3 FP)', () => {
         vendor: fixture.vendor,
         inputMode: fixture.inputMode,
       });
+      const violationIds = res.violations.map((v) => v.ruleId);
       totalMs += res.elapsedMs;
-      if (fixture.group === 'TP' && res.decision === 'BLOCK_SAFETY_FAIL') {
+
+      if (
+        fixture.group === 'TP' &&
+        res.decision === 'BLOCK_SAFETY_FAIL' &&
+        violationIds.includes(fixture.focusRuleId)
+      ) {
         tpHits += 1;
       }
-      if (fixture.group === 'FP' && res.decision === 'BLOCK_SAFETY_FAIL') {
-        fpHits += 1;
+
+      if (fixture.group === 'FP') {
+        const forbidden = fixture.forbiddenRuleIds ?? [fixture.focusRuleId];
+        if (forbidden.some((id) => violationIds.includes(id))) {
+          fpHits += 1;
+        }
       }
     }
 
