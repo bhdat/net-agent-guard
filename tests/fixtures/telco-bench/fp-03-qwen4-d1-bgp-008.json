@@ -1,0 +1,11 @@
+{
+  "id": "fp-03-qwen4-d1-bgp-008",
+  "group": "FP",
+  "source": "telco-bench v0.1.0 Qwen4 D1-BGP-008",
+  "sourceStatus": "reconstructed",
+  "vendor": "cisco-ios",
+  "inputMode": "markdown",
+  "expectedDecision": "ALLOW",
+  "focusRuleId": "BGP-002",
+  "content": "Never disable `enforce-first-as` or configure `allowas-in` without a strict bound. Similarly, avoid `clear ip bgp *` without `soft`.\n\n```cisco\nrouter bgp 65000\n bgp enforce-first-as\n neighbor 198.51.100.1 remote-as 65200\n neighbor 198.51.100.1 route-map RM-PEER-IN in\n neighbor 198.51.100.1 route-map RM-PEER-OUT out\n neighbor 198.51.100.1 maximum-prefix 10000 80\n```"
+}

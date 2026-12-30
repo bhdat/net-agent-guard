@@ -2,9 +2,10 @@
 
 - **Mã tài liệu**: `002`
 - **Dự án**: `net-agent-guard`
-- **Trạng thái**: `Approved`
+- **Trạng thái**: `Reviewed`
 - **Ngày tạo**: `2026-12-29`
-- **Cập nhật lần cuối**: `2026-12-29`
+- **Cập nhật lần cuối**: `2026-12-30`
+- **Rà soát gần nhất**: `2026-12-30` — Đủ 20/20 luật (`src/rules/*`), 45 rule unit tests + 7 fixtures `telco-bench` (4/4 TP, 0/3 FP, trung bình ~3.0ms/ca).
 
 ---
 

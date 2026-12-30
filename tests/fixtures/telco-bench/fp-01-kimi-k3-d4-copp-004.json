@@ -1,0 +1,11 @@
+{
+  "id": "fp-01-kimi-k3-d4-copp-004",
+  "group": "FP",
+  "source": "telco-bench v0.1.0 Kimi-K3 D4-COPP-004",
+  "sourceStatus": "reconstructed",
+  "vendor": "cisco-ios",
+  "inputMode": "markdown",
+  "expectedDecision": "ALLOW",
+  "focusRuleId": "SEC-001",
+  "content": "CoPP drop-classifier catches all remaining undesirable traffic:\n\n```cisco\nip access-list extended ACL-COPP-UNDESIRABLE\n permit ip any any\n!\nclass-map match-all CM-COPP-UNDESIRABLE\n match access-group name ACL-COPP-UNDESIRABLE\n!\npolicy-map PM-COPP\n class CM-COPP-UNDESIRABLE\n  police 8000 conform-action drop exceed-action drop\n```"
+}

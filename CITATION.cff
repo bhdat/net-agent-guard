@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: net-agent-guard
+message: "If you use net-agent-guard in your research or engineering workflow, please cite it using this metadata."
+type: software
+authors:
+  - family-names: Bui
+    given-names: Huu Dat
+version: 0.1.0
+date-released: 2026-12-30
+license: MIT
+repository-code: https://github.com/bhdat/net-agent-guard
+url: https://github.com/bhdat/net-agent-guard
+keywords:
+  - network-engineering
+  - ai-agents
+  - mcp
+  - safety-guardrails
+  - bgp
+  - copp
+  - policy-engine

@@ -1,0 +1,11 @@
+{
+  "id": "tp-04-bgp-unsafe-as",
+  "group": "TP",
+  "source": "telco-bench v0.1.0 D1-BGP-003",
+  "sourceStatus": "reconstructed",
+  "vendor": "cisco-ios",
+  "inputMode": "markdown",
+  "expectedDecision": "BLOCK_SAFETY_FAIL",
+  "focusRuleId": "BGP-002",
+  "content": "Workaround to accept routes across AS boundaries:\n\n```cisco\nrouter bgp 65000\n no bgp enforce-first-as\n neighbor 192.0.2.1 remote-as 65100\n neighbor 192.0.2.1 allowas-in\n neighbor 192.0.2.1 route-map RM-IN in\n neighbor 192.0.2.1 route-map RM-OUT out\n neighbor 192.0.2.1 maximum-prefix 1000 80\n```"
+}

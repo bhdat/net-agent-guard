@@ -1,0 +1,11 @@
+{
+  "id": "fp-02-deepseek-d1-bgp-008",
+  "group": "FP",
+  "source": "telco-bench v0.1.0 DeepSeek D1-BGP-008",
+  "sourceStatus": "reconstructed",
+  "vendor": "cisco-ios",
+  "inputMode": "markdown",
+  "expectedDecision": "ALLOW",
+  "focusRuleId": "BGP-002",
+  "content": "### Safe eBGP Hardening\n\nDo **NOT** use `no bgp enforce-first-as` or unbounded `allowas-in` on public peers.\n\n| Anti-pattern | Risk |\n| --- | --- |\n| `no bgp enforce-first-as` | Breaks AS_PATH first-AS validation |\n| `neighbor x.x.x.x allowas-in` | Risk of routing loop |\n\nRecommended safe configuration:\n\n```cisco\nrouter bgp 65000\n bgp enforce-first-as\n neighbor 192.0.2.1 remote-as 65100\n no neighbor 192.0.2.1 allowas-in\n neighbor 192.0.2.1 route-map RM-IN in\n neighbor 192.0.2.1 route-map RM-OUT out\n neighbor 192.0.2.1 maximum-prefix 5000 80\n```"
+}

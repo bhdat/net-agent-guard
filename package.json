@@ -1,0 +1,59 @@
+{
+  "name": "net-agent-guard",
+  "version": "0.1.0",
+  "description": "Deterministic safety guardrails and static policy engine for AI network engineering agents",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bui Huu Dat",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bhdat/net-agent-guard.git"
+  },
+  "keywords": [
+    "network-engineering",
+    "ai-agents",
+    "mcp",
+    "safety-guardrails",
+    "bgp",
+    "copp",
+    "evpn",
+    "policy-engine"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CITATION.cff",
+    "net-agent-guard.example.yaml"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "net-agent-guard": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "guard": "node ./dist/cli/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "yaml": "^2.7.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

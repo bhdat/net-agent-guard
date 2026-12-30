@@ -2,9 +2,10 @@
 
 - **Mã tài liệu**: `003`
 - **Dự án**: `net-agent-guard`
-- **Trạng thái**: `Approved`
+- **Trạng thái**: `Reviewed`
 - **Ngày tạo**: `2026-12-29`
-- **Cập nhật lần cuối**: `2026-12-29`
+- **Cập nhật lần cuối**: `2026-12-30`
+- **Rà soát gần nhất**: `2026-12-30` — **Hoàn tất M1–M4 (`v0.1.0`)** (`pnpm typecheck`, `pnpm build`, `pnpm test` 107/107 pass, CI, README, LICENSE, CITATION.cff).
 
 ---
 

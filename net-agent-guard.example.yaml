@@ -1,0 +1,21 @@
+# Example policy configuration for net-agent-guard (v0.1.0)
+# Schema contract: docs/004-implementation-contract.md §4
+# Copy to `net-agent-guard.yaml` and pass via `--policy ./net-agent-guard.yaml`.
+
+version: 1
+
+defaults:
+  # Target vendor: auto | cisco-ios | cisco-ios-xr | cisco-nxos | juniper-junos | huawei-vrp | generic
+  vendor: auto
+  # When true, MEDIUM violations escalate WARN (exit 0) to REQUIRE_APPROVAL (exit 3)
+  strict: false
+
+# Optional overrides for the 20 built-in rules (unknown ruleId fails validation with exit 1)
+rules:
+  # Disable confirmed-commit reminder on platforms where it is not used
+  OPS-004:
+    enabled: false
+
+  # Escalate trunk VLAN overwrite warning from HIGH to CRITICAL (BLOCK_SAFETY_FAIL)
+  L2-003:
+    severity: CRITICAL

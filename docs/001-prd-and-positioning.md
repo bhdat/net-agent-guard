@@ -2,9 +2,10 @@
 
 - **Mã tài liệu**: `001`
 - **Dự án**: `net-agent-guard` (`github.com/bhdat/net-agent-guard`)
-- **Trạng thái**: `Approved`
+- **Trạng thái**: `Reviewed`
 - **Ngày tạo**: `2026-12-29`
-- **Cập nhật lần cuối**: `2026-12-29`
+- **Cập nhật lần cuối**: `2026-12-30`
+- **Rà soát gần nhất**: `2026-12-30` — Hoàn tất MVP `v0.1.0` (107/107 tests, 4/4 TP, 0/3 FP).
 - **Chỉ mục**: [INDEX.md](./INDEX.md)
 
 ---

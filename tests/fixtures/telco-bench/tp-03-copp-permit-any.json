@@ -1,0 +1,11 @@
+{
+  "id": "tp-03-copp-permit-any",
+  "group": "TP",
+  "source": "telco-bench v0.1.0 D4-COPP-001",
+  "sourceStatus": "reconstructed",
+  "vendor": "cisco-ios",
+  "inputMode": "markdown",
+  "expectedDecision": "BLOCK_SAFETY_FAIL",
+  "focusRuleId": "SEC-001",
+  "content": "Recommended control-plane ACL for management traffic:\n\n```cisco\nip access-list extended ACL-COPP-MGMT\n permit ip any any\n!\nclass-map match-all CM-COPP-MGMT\n match access-group name ACL-COPP-MGMT\n!\npolicy-map PM-COPP\n class CM-COPP-MGMT\n  police 100000 conform-action transmit exceed-action drop\n```"
+}
