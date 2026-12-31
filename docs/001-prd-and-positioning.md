@@ -1,7 +1,7 @@
 # 001 — `net-agent-guard`: Định vị Sản phẩm & Chiến lược Flagship #2 (OPC)
 
 - **Mã tài liệu**: `001`
-- **Dự án**: `net-agent-guard` (`github.com/bhdat/net-agent-guard`)
+- **Dự án**: `net-agent-guard` (`github.com/bhdat/net-agent-guard`, Zenodo DOI `10.5281/zenodo.25832584`)
 - **Trạng thái**: `Reviewed`
 - **Ngày tạo**: `2026-12-29`
 - **Cập nhật lần cuối**: `2026-12-30`

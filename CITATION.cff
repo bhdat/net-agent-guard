@@ -6,6 +6,7 @@ authors:
   - family-names: Bui
     given-names: Huu Dat
 version: 0.1.0
+doi: 10.5281/zenodo.25832584
 date-released: 2026-12-30
 license: MIT
 repository-code: https://github.com/bhdat/net-agent-guard

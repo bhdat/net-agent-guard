@@ -1,5 +1,9 @@
 # `net-agent-guard`
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25832584.svg)](https://doi.org/10.5281/zenodo.25832584)
+[![CI](https://github.com/bhdat/net-agent-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/bhdat/net-agent-guard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 **Deterministic Security Guardrails & MCP Server for NetOps AI Agents.**
 
 `net-agent-guard` is an open-source, zero-LLM static verification engine and [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that sits between AI coding/operations agents (Claude Code, Cursor, Codex, Antigravity) and network infrastructure (Cisco IOS / IOS-XR / NX-OS, Juniper Junos, Huawei VRP). It blocks production-breaking configurations (`SAFETY_FAIL`) in **< 50ms** before any command reaches a change window or live device.
@@ -152,4 +156,5 @@ All specifications and review statuses are indexed in [docs/INDEX.md](./docs/IND
 ## License & Citation
 
 - **License**: [MIT](./LICENSE)
+- **DOI**: [`10.5281/zenodo.25832584`](https://doi.org/10.5281/zenodo.25832584)
 - **Citation**: See [CITATION.cff](./CITATION.cff)
